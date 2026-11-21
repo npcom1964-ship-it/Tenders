@@ -1,0 +1,10 @@
+{
+  "platform": "eis",
+  "number": "0740300000126001277",
+  "card_hash": "abc123def456",
+  "files": [
+    {"name": "document1.docx", "size": 10240, "sha256": "a1b2c3d4"},
+    {"name": "document2.pdf", "size": 20480, "sha256": "e5f6g7h8"}
+  ],
+  "created_at": "2026-11-21T18:00:00Z"
+}
