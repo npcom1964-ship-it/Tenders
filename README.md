@@ -28,16 +28,16 @@ antey/
 
 ```bash
 # Импорт пакета из папки обмена
-antey import
+antey import-package
 
 # Извлечение данных из пакета
-antey extract <номер>
+antey extract --number <номер> --platform eis
 
 # Анализ с помощью DeepSeek
-antey analyze <номер>
+antey analyze --number <номер>
 
 # Генерация отчёта
-antey report <номер>
+antey report --number <номер>
 ```
 
 ## Начало работы
@@ -46,7 +46,7 @@ antey report <номер>
 2. Запустить PostgreSQL через Docker
 3. Применить миграции
 4. Положить пакет в папку `data/exchange/`
-5. Запустить команду `antey import`
+5. Запустить команду `antey import-package`
 
 ## Требования
 
@@ -54,3 +54,8 @@ antey report <номер>
 - PostgreSQL 15+
 - DeepSeek API ключ
 - Docker (для PostgreSQL)
+
+## Лицензия
+
+MIT
+
