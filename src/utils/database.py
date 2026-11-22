@@ -81,6 +81,23 @@ def create_inbox_file(batch_id: str, filename: str, file_path: str, file_size: i
             return cur.fetchone()
 
 
+def create_job(job_type: str, batch_id: str, document_version_id: str = None,
+               status: str = 'pending', priority: int = 0) -> dict:
+    """Создать задачу в очереди"""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """INSERT INTO jobs (job_type, batch_id, document_version_id, status, priority, created_at)
+                   VALUES (%s, %s, %s, %s, %s, NOW())
+                   RETURNING *""",
+                (job_type, batch_id, document_version_id, status, priority)
+            )
+            conn.commit()
+            result = cur.fetchone()
+            result['id'] = str(result['id'])
+            return result
+
+
 def update_file_status(file_id: str, status: str, error_message: str = None):
     """Обновить статус файла"""
     with get_connection() as conn:
@@ -169,3 +186,31 @@ def create_llm_call(provider: str, model: str, prompt_hash: str, prompt_version:
             )
             conn.commit()
             return cur.fetchone()
+
+
+def update_job_status(job_id: str, status: str, error_message: str = None):
+    """Обновить статус задачи"""
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """UPDATE jobs
+                   SET status = %s, error_message = %s
+                   WHERE id = %s""",
+                (status, error_message, job_id)
+            )
+            conn.commit()
+
+
+def update_job_result(job_id: str, result: dict):
+    """Обновить результат задачи"""
+    import json
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            result_json = json.dumps(result, ensure_ascii=False)
+            cur.execute(
+                """UPDATE jobs
+                   SET result = %s
+                   WHERE id = %s""",
+                (result_json, job_id)
+            )
+            conn.commit()

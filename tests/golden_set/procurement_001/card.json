@@ -1,0 +1,18 @@
+{
+  "platform": "eis",
+  "number": "0740300000126001277",
+  "title": "Закупка компьютерной техники для нужд организации",
+  "customer": "ООО ТехноПро",
+  "customer_inn": "7701234567",
+  "customer_kpp": "770101001",
+  "law": "44-ФЗ",
+  "procedure": "Конкурс",
+  "nmc": 5000000,
+  "currency": "RUB",
+  "publish_date": "2026-11-20",
+  "deadline": "2026-11-30",
+  "status": "Приём заявок",
+  "platform_url": "https://zakupki.gov.ru/epz/order/notice/view/0740300000126001277",
+  "card_hash": "abc123def456",
+  "description": "Поставка компьютерной техники: ноутбуки, мониторы, клавиатуры"
+}

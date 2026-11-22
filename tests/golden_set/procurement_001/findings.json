@@ -1,0 +1,71 @@
+{
+  "procurement_number": "0740300000126001277",
+  "findings": [
+    {
+      "type": "fact",
+      "level": "verified",
+      "module": "intake",
+      "title": "НМЦК составляет 5 000 000 ₽",
+      "description": "Начальная максимальная цена контракта указана в извещении",
+      "source_document": "notice.pdf",
+      "source_page": 1,
+      "source_quote": "НМЦК: 5 000 000,00 руб.",
+      "verified": true
+    },
+    {
+      "type": "fact",
+      "level": "verified",
+      "module": "intake",
+      "title": "Способ закупки - конкурс",
+      "description": "Закупка проводится в форме конкурса",
+      "source_document": "notice.pdf",
+      "source_page": 1,
+      "source_quote": "Способ: Конкурс",
+      "verified": true
+    },
+    {
+      "type": "fact",
+      "level": "verified",
+      "module": "intake",
+      "title": "Заказчик: ООО ТехноПро",
+      "description": "ИПН заказчика указан в извещении",
+      "source_document": "notice.pdf",
+      "source_page": 1,
+      "source_quote": "Заказчик: ООО ТехноПро, ИНН 7701234567",
+      "verified": true
+    },
+    {
+      "type": "interpretation",
+      "level": "verified",
+      "module": "analysis.technical",
+      "title": "Требования к оборудованию",
+      "description": "Указаны минимальные характеристики: Intel Core i5, 8GB RAM, SSD 256GB",
+      "source_document": "specification.xlsx",
+      "source_page": 2,
+      "source_quote": "Процессор: Intel Core i5, Оперативная память: 8GB, Накопитель: SSD 256GB",
+      "verified": true
+    },
+    {
+      "type": "risk",
+      "level": "verified",
+      "module": "risks",
+      "title": "Заниженная НМЦК относительно объёма",
+      "description": "Объём 20 ноутбуков по цене 250 000 ₽ за штуку даёт 5 000 000 ₽. Возможно завышение требований к участникам",
+      "source_document": "specification.xlsx",
+      "source_page": 3,
+      "source_quote": "Объём: 20 шт. по 250 000 ₽",
+      "verified": true
+    },
+    {
+      "type": "risk",
+      "level": "verified",
+      "module": "risks",
+      "title": "Короткий срок подачи заявок",
+      "description": "Подача заявок заканчивается 30 ноября, публикация 20 ноября - только 10 дней",
+      "source_document": "notice.pdf",
+      "source_page": 1,
+      "source_quote": "Окончание подачи заявок: 30.11.2026",
+      "verified": true
+    }
+  ]
+}
