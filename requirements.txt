@@ -7,6 +7,11 @@ pydantic-settings>=2.0.0
 psycopg[binary]>=3.1.0
 sqlalchemy>=2.0.0
 
+# API
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
 # Documents
 python-docx>=1.1.0
 openpyxl>=3.1.0

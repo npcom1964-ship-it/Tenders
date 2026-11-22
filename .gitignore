@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Database
+*.sqlite3
+*.db
+*.bak
+
+# Data
+/data/exchange/*
+!/data/exchange/README.md
+/data/storage/*
+!/data/storage/README.md
+/data/processed/*
+!/data/processed/README.md
+/data/failed/*
+!/data/failed/README.md
+/data/outbox/*
+!/data/outbox/README.md
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary
+tmp/
+temp/
