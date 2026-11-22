@@ -263,20 +263,63 @@ class JobQueue:
 
     async def _process_analyze(self, job: dict):
         """Обработать задачу анализа"""
-        from src.utils.deepseek import DeepSeekClient
+        from src.analyzer.manager import AnalyzerManager
+        from src.utils.database import create_finding, create_processing_run
 
         document_version_id = job['document_version_id']
         batch_id = job['batch_id']
 
         # TODO: Получить текст документов из chunks
-        # TODO: Вызвать DeepSeek API
-        # TODO: Сохранить findings
+        # TODO: Собрать контекст для анализа
+
+        # Создать контекст из job данных
+        context = {
+            'procurement_number': batch_id,
+            'nmck': job.get('nmck', 'Не указан'),
+            'deadline': job.get('deadline', 'Не указан'),
+            'location': job.get('location', 'Не указан'),
+            'delivery_term': job.get('delivery_term', 'Не указан')
+        }
+
+        # Проанализировать все модули
+        manager = AnalyzerManager()
+        results = manager.analyze_all(context)
+
+        # Сохранить findings в БД
+        run_id = None
+        if document_version_id:
+            run_id = create_processing_run(document_version_id)['id']
+
+        total_findings = 0
+        total_risks = 0
+
+        for module_name, result in results.items():
+            for finding in result.findings:
+                try:
+                    create_finding(
+                        processing_run_id=run_id,
+                        finding_type=finding.type,
+                        module=finding.module,
+                        level=finding.level,
+                        title=finding.title,
+                        description=finding.description,
+                        source_document_id=document_version_id,
+                        source_page_number=finding.source_page_number,
+                        source_quote=finding.source_quote,
+                        verified=finding.verified
+                    )
+                    total_findings += 1
+                    if finding.type == 'risk':
+                        total_risks += 1
+                except Exception as e:
+                    print(f"Ошибка сохранения finding: {e}")
 
         result = {
-            "findings_count": 5,
-            "risks_count": 3,
+            "findings_count": total_findings,
+            "risks_count": total_risks,
             "contradictions_count": 0,
-            "analysis_complete": True
+            "analysis_complete": True,
+            "modules_analyzed": list(results.keys())
         }
 
         await self.complete_job(job['id'], success=True, result=result)
